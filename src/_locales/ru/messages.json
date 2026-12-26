@@ -1,0 +1,17 @@
+{
+  "name": {
+    "message": "Переключатель Slop Sans (неофициальный)"
+  },
+  "description": {
+    "message": "Одним кликом включает и выключает на всех сайтах шрифт Slop Sans, который подчёркивает ИИ-клише."
+  },
+  "toggle": {
+    "message": "Включить или выключить Slop Sans"
+  },
+  "on": {
+    "message": "Slop Sans: включён"
+  },
+  "off": {
+    "message": "Slop Sans: выключен"
+  }
+}

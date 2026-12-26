@@ -1,0 +1,16 @@
+{
+  "categories": {
+    "firefox": [
+      "appearance"
+    ]
+  },
+  "summary": {
+    "en-US": "Switch every site to Slop Sans, the font that underlines AI clichés, and back with one click. Unofficial."
+  },
+  "description": {
+    "en-US": "Click the toolbar button or press Alt+Shift+S (Option+Shift+S on Mac) to switch every page to Slop Sans and back. English AI clichés get a red underline. The extension collects no data.\n\nUnofficial: not affiliated with Context.dev, Inter or EcoGPT.\n\nCredits: Slop Sans by Context.dev (https://github.com/context-dot-dev/slopsans), based on Inter (https://github.com/rsms/inter), SIL Open Font License 1.1. Built with DualDet-v3-9B by EcoGPT (https://ecogpt.com, https://huggingface.co/ecogpt/dualdet-v3-9b)."
+  },
+  "version": {
+    "license": "MIT"
+  }
+}

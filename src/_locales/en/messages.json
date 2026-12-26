@@ -1,0 +1,17 @@
+{
+  "name": {
+    "message": "Toggle for Slop Sans (unofficial)"
+  },
+  "description": {
+    "message": "Switch every site to Slop Sans, the font that underlines AI clichés, and back with one click."
+  },
+  "toggle": {
+    "message": "Turn Slop Sans on or off"
+  },
+  "on": {
+    "message": "Slop Sans: on"
+  },
+  "off": {
+    "message": "Slop Sans: off"
+  }
+}

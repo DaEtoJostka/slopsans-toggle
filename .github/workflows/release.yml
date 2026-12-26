@@ -1,0 +1,49 @@
+name: Release on font update
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Submit to Mozilla even if the font has not changed
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.13"}
+      - run: pip install -r requirements.txt
+      - id: font
+        run: python scripts/update_font.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: {node-version: 24}
+      - run: npm ci --ignore-scripts
+      - name: Set a unique version
+        run: |
+          jq --arg v "1.$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT" '.version = $v' src/manifest.json > m.json
+          mv m.json src/manifest.json
+      - run: npx web-ext lint -s src
+      - name: Submit to Mozilla
+        if: steps.font.outputs.changed == 'true' || inputs.publish
+        run: npx web-ext sign -s src --channel listed --amo-metadata amo-metadata.json --approval-timeout 0
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+      # Only after a successful submission, so a failed one is retried next day.
+      - name: Record the published font
+        if: steps.font.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add font.lock.json src/SlopSans.woff2 src/OFL.txt src/EcoGPT-LICENSE.txt
+          git commit -m "Update Slop Sans"
+          git push

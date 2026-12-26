@@ -1,0 +1,17 @@
+@font-face {
+  font-family: "Slop Sans Web";
+  src: url("SlopSans.woff2") format("woff2");
+}
+/* Leave code and icon fonts alone. */
+html[data-slop-sans],
+html[data-slop-sans] *:not(
+  pre, pre *, code, code *, kbd, samp, tt, i, svg, svg *, math, math *,
+  .monaco-editor *, .cm-editor *, .CodeMirror *, .xterm *, .blob-code *, .react-code-text *,
+  [class*="icon" i], [class*="material-symbols"], [class*="symbols" i],
+  [class^="fa-"], [class*=" fa-"], .fa, .fas, .far, .fab, .katex *, mjx-container *
+) {
+  font-family: "Slop Sans Web", sans-serif !important;
+  font-feature-settings: "calt" 1 !important;
+  font-variant-ligatures: normal !important;
+  letter-spacing: normal !important;
+}
